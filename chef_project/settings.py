@@ -20,7 +20,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.sitemaps',  # Added for Google Sitemaps
-    'django.contrib.staticfiles',
+    'django.contrib.staticfiles',  # MUST be placed before cloudinary_storage
     'cloudinary_storage',
     'cloudinary',
     'ckeditor',
@@ -34,17 +34,18 @@ CLOUDINARY_STORAGE = {
     'API_SECRET': os.environ.get('CLOUDINARY_API_SECRET', 'yPnjRdRZRbEpqEVJgTiBBHvKFGE'),
 }
 
-# Use native Django FileSystemStorage for staticfiles so collectstatic successfully copies app assets
+# Modern Django 5.x Storage Backend Configuration
 STORAGES = {
     "default": {
         "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
     },
     "staticfiles": {
-        "BACKEND": "django.contrib.staticfiles.storage.FileSystemStorage",
+        "BACKEND": "whitenoise.storage.StaticFilesStorage",
     },
 }
 
-STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.FileSystemStorage'
+# Compatibility fallback for older Cloudinary checks
+STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.StaticFilesStorage'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
