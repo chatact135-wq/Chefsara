@@ -19,33 +19,29 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'django.contrib.sitemaps',  # Added for Google Sitemaps
-    'django.contrib.staticfiles',  # MUST be placed before cloudinary_storage
+    'django.contrib.sitemaps',
+    'django.contrib.staticfiles',
     'cloudinary_storage',
     'cloudinary',
     'ckeditor',
     'store',
 ]
 
-# Cloudinary Storage Configuration
 CLOUDINARY_STORAGE = {
     'CLOUD_NAME': os.environ.get('CLOUDINARY_CLOUD_NAME', 'xm9jfa04'),
     'API_KEY': os.environ.get('CLOUDINARY_API_KEY', '541425459386261'),
     'API_SECRET': os.environ.get('CLOUDINARY_API_SECRET', 'yPnjRdRZRbEpqEVJgTiBBHvKFGE'),
 }
 
-# Modern Django 5.x Storage Backend Configuration
+# Clean, modern Django 5.x Storage Configuration
 STORAGES = {
     "default": {
         "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
     },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.StaticFilesStorage",
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
     },
 }
-
-# Compatibility fallback for older Cloudinary checks
-STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.StaticFilesStorage'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
