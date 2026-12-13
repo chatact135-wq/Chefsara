@@ -4,7 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}BY CHEF SARA — {% if request.GET.lang == "ar" %}أصالة المطبخ المغربي{% else %}Handcrafted Moroccan Pantry & Catering{% endif %}{% endblock %}</title>
+    <title>{% block title %}BY CHEF SARA — {% if request.GET.lang == "ar" %}أصالة المطبخ المغربي في الإمارات{% else %}Handcrafted Moroccan Pantry & Catering UAE{% endif %}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{% if request.GET.lang == 'ar' %}منتجات مغربية أصيلة مصنوعة يدوياً بكميات صغيرة في العين، الإمارات: أملو، خليع، سمن مغربي، ليمون مرقد وهدايا فاخرة مع توصيل سريع.{% else %}Authentic small-batch Moroccan Amlou, Khlii, Smen, preserved lemons & artisanal gifting hampers handcrafted in Al Ain, UAE. Fast UAE & GCC delivery.{% endif %}{% endblock %}">
+
+    <!-- Canonical & Bilingual Hreflang SEO -->
+    <link rel="canonical" href="https://bychefsara.com{{ request.path }}{% if request.GET.lang == 'ar' %}?lang=ar{% endif %}">
+    <link rel="alternate" hreflang="en" href="https://bychefsara.com{{ request.path }}">
+    <link rel="alternate" hreflang="ar" href="https://bychefsara.com{{ request.path }}?lang=ar">
+    <link rel="alternate" hreflang="x-default" href="https://bychefsara.com{{ request.path }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:site_name" content="BY CHEF SARA">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:url" content="https://bychefsara.com{{ request.path }}">
+    <meta property="og:title" content="{% block og_title %}BY CHEF SARA — Handcrafted Moroccan Pantry & Catering UAE{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Authentic small-batch Moroccan Amlou, Khlii, Smen, preserved lemons & artisanal gifting hampers handcrafted in Al Ain, UAE.{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}https://bychefsara.com{% static 'images/chef-sara-photo.jpg' %}{% endblock %}">
+
+    <!-- Organization Schema (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "BY CHEF SARA",
+      "url": "https://bychefsara.com/",
+      "email": "hello@bychefsara.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Al Ain",
+        "addressCountry": "AE"
+      }
+    }
+    </script>
+
+    {% block extra_head %}{% endblock %}
+
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         /* === GLOBAL STYLES === */
@@ -123,93 +157,64 @@
         .footer-links-list a { font-size: 0.88rem; color: #D3C5B4; transition: color 0.2s; cursor: pointer; }
         .footer-links-list a:hover { color: var(--brass-light); }
         .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 25px; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: #A89884; }
-/* === PREMIUM COMING SOON BADGE === */
-    .premium-coming-soon-badge {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245,235,230,0.85));
-        color: var(--burgundy);
-        padding: 10px 24px;
-        border-radius: 50px;
-        z-index: 20;
-        font-weight: 800;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        font-size: 0.85rem;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.15), inset 0 0 0 2px rgba(176,141,79,0.4);
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        width: max-content;
-    }
-    
-    .premium-coming-soon-badge::before {
-        content: '✨';
-        font-size: 1.1rem;
-    }
 
-    /* === PREMIUM DISABLED BUTTON === */
-    .btn-disabled-fancy {
-        background: repeating-linear-gradient(
-            45deg,
-            #f9f9f9,
-            #f9f9f9 10px,
-            #eeeeee 10px,
-            #eeeeee 20px
-        ) !important;
-        color: #999 !important;
-        border: 1px solid #ddd !important;
-        cursor: not-allowed !important;
-        box-shadow: inset 0 2px 5px rgba(0,0,0,0.05) !important;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-weight: 700 !important;
-    }
+        /* === PREMIUM COMING SOON BADGE === */
+        .premium-coming-soon-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245,235,230,0.85));
+            color: var(--burgundy);
+            padding: 10px 24px;
+            border-radius: 50px;
+            z-index: 20;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15), inset 0 0 0 2px rgba(176,141,79,0.4);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: max-content;
+        }
+        .premium-coming-soon-badge::before { content: '✨'; font-size: 1.1rem; }
+
+        /* === PREMIUM DISABLED BUTTON === */
+        .btn-disabled-fancy {
+            background: repeating-linear-gradient(45deg, #f9f9f9, #f9f9f9 10px, #eeeeee 10px, #eeeeee 20px) !important;
+            color: #999 !important;
+            border: 1px solid #ddd !important;
+            cursor: not-allowed !important;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05) !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700 !important;
+        }
+
         /* === FULL IMAGE OVERLAY COMING SOON === */
-    .coming-soon-image-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 20;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        pointer-events: none; /* Ensures it doesn't block clicks underneath */
-    }
-    .coming-soon-image-overlay img.overlay-graphic {
-        width: 100%;
-        height: 100%;
-        object-fit: cover; /* Stretches the transparent image perfectly over the box */
-        background: transparent;
-        opacity: 0.6;
-    }
-        /* === FULL IMAGE OVERLAY COMING SOON === */
-    .coming-soon-image-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 20;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        pointer-events: none; /* Ensures customers can't click it, but can still scroll */
-    }
-    
-    .coming-soon-image-overlay img.overlay-graphic {
-        width: 100%;
-        height: 100%;
-        object-fit: cover; /* Stretches the curtain perfectly to the edges */
-        background: transparent;
-    }
-        /* Mobile Adjustments for Base Elements */
+        .coming-soon-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .coming-soon-image-overlay img.overlay-graphic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: transparent;
+        }
+
         @media(max-width: 900px) {
             nav { display: none; }
             .menu-toggle { display: block; }
@@ -222,17 +227,16 @@
     </style>
 </head>
 <body>
-    <!-- Injecting CSRF token so JavaScript can grab it securely -->
     <div style="display:none;">{% csrf_token %}</div>
 
     <div class="announcement-bar">
         {% if request.GET.lang == 'ar' %}
-            توصيل مجاني للطلبات فوق <strong>650 درهم</strong> &middot; مصنوع يدوياً في مدينة العين، الإمارات
+            توصيل مجاني للطلبات فوق <strong>650 درهم</strong> · مصنوع يدوياً في مدينة العين، الإمارات
         {% else %}
-            Free delivery on orders above <strong>AED 650</strong> &middot; Handcrafted in small batches &mdash; Al Ain, UAE
+            Free delivery on orders above <strong>AED 650</strong> · Handcrafted in small batches — Al Ain, UAE
         {% endif %}
     </div>
-    
+
     <header>
         <div class="logo-area" onclick="location.href='{% url 'home' %}?lang={{ request.GET.lang|default:"en" }}'">
             <div class="logo-emblem"></div>
@@ -240,11 +244,11 @@
         </div>
         <nav>
             <a href="{% url 'home' %}?lang={{ request.GET.lang|default:"en" }}" class="nav-link">{% if request.GET.lang == "ar" %}الرئيسية{% else %}Home{% endif %}</a>
-            
+
             {% for cat in categories %}
             <div class="nav-dropdown">
                 <a href="{% url 'category_detail' cat.slug %}?lang={{ request.GET.lang|default:"en" }}" class="nav-link">
-                    {% if request.GET.lang == "ar" and cat.name_ar %}{{ cat.name_ar }}{% else %}{{ cat.name }}{% endif %} &#9662;
+                    {% if request.GET.lang == "ar" and cat.name_ar %}{{ cat.name_ar }}{% else %}{{ cat.name }}{% endif %} ▾
                 </a>
                 {% if cat.products.all %}
                 <div class="nav-dropdown-content">
@@ -274,24 +278,24 @@
                 <span>{% if request.GET.lang == "ar" %}السلة{% else %}Cart{% endif %}</span>
                 <span class="cart-badge" id="cart-count">0</span>
             </button>
-            <button class="menu-toggle" onclick="toggleMobileMenu()">&#9776;</button>
+            <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
         </div>
     </header>
 
     <div class="mobile-drawer" id="mobileDrawer">
         <div class="mobile-drawer-header">
             <div class="logo-text" style="color: #fff;">BY CHEF <span>SARA</span></div>
-            <button onclick="toggleMobileMenu()" style="background:none; border:none; color:#fff; font-size:1.8rem; cursor:pointer;">&times;</button>
+            <button onclick="toggleMobileMenu()" style="background:none; border:none; color:#fff; font-size:1.8rem; cursor:pointer;">×</button>
         </div>
         <a href="{% url 'home' %}?lang={{ request.GET.lang|default:"en" }}" class="mobile-nav-link" onclick="toggleMobileMenu()">{% if request.GET.lang == "ar" %}الرئيسية{% else %}Home{% endif %}</a>
-        
+
         {% for cat in categories %}
         <a href="{% url 'category_detail' cat.slug %}?lang={{ request.GET.lang|default:"en" }}" class="mobile-nav-link" onclick="toggleMobileMenu()">
             {% if request.GET.lang == "ar" and cat.name_ar %}{{ cat.name_ar }}{% else %}{{ cat.name }}{% endif %}
         </a>
         {% for prod in cat.products.all %}
         <a href="{% url 'product_detail' prod.slug %}?lang={{ request.GET.lang|default:"en" }}" class="mobile-nav-link mobile-sub-link" onclick="toggleMobileMenu()">
-            &mdash; {% if request.GET.lang == "ar" and prod.name_ar %}{{ prod.name_ar }}{% else %}{{ prod.name }}{% endif %}
+            — {% if request.GET.lang == "ar" and prod.name_ar %}{{ prod.name_ar }}{% else %}{{ prod.name }}{% endif %}
         </a>
         {% endfor %}
         {% endfor %}
@@ -301,10 +305,7 @@
         <a href="{% url 'home' %}#contact-section" class="mobile-nav-link" onclick="toggleMobileMenu()">{% if request.GET.lang == "ar" %}اتصل بنا{% else %}Contact Us{% endif %}</a>
     </div>
 
-    <!-- CHILD TEMPLATES WILL INJECT THEIR HTML HERE -->
-    {% block content %}{% endblock %}
-
-    <!-- GLOBALLY SHARED CART, MODALS & CHECKOUT FLOW -->
+    {% block content %}{% endblock %}<!-- GLOBALLY SHARED CART, MODALS & CHECKOUT FLOW -->
     <div class="sticky-order-bar" onclick="toggleCart()">
         🛒 {% if request.GET.lang == "ar" %}طلبك{% else %}Your Order{% endif %} (<span id="sticky-order-count">0</span>)
     </div>
@@ -313,7 +314,7 @@
     <div class="cart-drawer" id="cartDrawer">
         <div class="cart-header">
             <h3>{% if request.GET.lang == "ar" %}طلبك{% else %}Your Order{% endif %}</h3>
-            <button class="close-drawer" onclick="toggleCart()">&times;</button>
+            <button class="close-drawer" onclick="toggleCart()">×</button>
         </div>
         <div class="cart-body" id="cartItemsContainer">
             <p style="color: var(--wood); text-align: center; margin-top: 40px;">{% if request.GET.lang == "ar" %}السلة فارغة.{% else %}Your cart is empty.{% endif %}</p>
@@ -321,87 +322,31 @@
         <div class="cart-footer">
             <div id="deliveryNotice" style="font-size: 0.8rem; color: var(--wood); margin-bottom: 10px;"></div>
             <div class="subtotal-row"><span>{% if request.GET.lang == "ar" %}المجموع{% else %}Subtotal{% endif %}</span><span id="cartSubtotal">AED 0</span></div>
-            
-            <div class="terms-title-header">{% if request.GET.lang == "ar" %}الشروط والأحكام{% else %}Terms &amp; Conditions{% endif %}</div>
+
+            <div class="terms-title-header">{% if request.GET.lang == "ar" %}الشروط والأحكام{% else %}Terms & Conditions{% endif %}</div>
             <div class="terms-scrollbox" onclick="openTermsModal()">
-                <h4>{% if request.GET.lang == "ar" %}1. الشروط العامة{% else %}1. General &amp; Acceptance{% endif %}</h4>
-                <p>{% if request.GET.lang == "ar" %}من خلال تقديم طلب مع BY CHEF SARA، فإنك توافق على الالتزام بهذه الشروط والأحكام بالكامل. انقر لعرض الشروط القانونية الكاملة.{% else %}By placing an order with BY CHEF SARA, you agree to be bound by these Terms &amp; Conditions in full. Click to view full legal terms.{% endif %}</p>
+                <h4>{% if request.GET.lang == "ar" %}1. الشروط العامة{% else %}1. General & Acceptance{% endif %}</h4>
+                <p>{% if request.GET.lang == "ar" %}من خلال تقديم طلب مع BY CHEF SARA، فإنك توافق على الالتزام بهذه الشروط والأحكام بالكامل. انقر لعرض الشروط القانونية الكاملة.{% else %}By placing an order with BY CHEF SARA, you agree to be bound by these Terms & Conditions in full. Click to view full legal terms.{% endif %}</p>
             </div>
-            
+
             <div class="terms-checkbox-row">
                 <input type="checkbox" id="termsAgreeCheckbox" onchange="toggleCheckoutButton()">
-                <label for="termsAgreeCheckbox">{% if request.GET.lang == "ar" %}لقد قرأت وأوافق على <a onclick="openTermsModal()">الشروط والأحكام</a>، بما في ذلك سياسة عدم الاسترجاع/الاستبدال وشروط الدفع عند الاستلام.{% else %}I have read and agree to the <a onclick="openTermsModal()">Terms &amp; Conditions</a>, including the No Return / No Refund policy and Cash on Delivery deposit terms.{% endif %}</label>
+                <label for="termsAgreeCheckbox">{% if request.GET.lang == "ar" %}لقد قرأت وأوافق على <a onclick="openTermsModal()">الشروط والأحكام</a>، بما في ذلك سياسة عدم الاسترجاع/الاستبدال وشروط الدفع عند الاستلام.{% else %}I have read and agree to the <a onclick="openTermsModal()">Terms & Conditions</a>, including the No Return / No Refund policy and Cash on Delivery deposit terms.{% endif %}</label>
             </div>
 
             <button type="button" class="checkout-btn" id="cartCheckoutBtn" onclick="openCheckoutModal()" disabled>{% if request.GET.lang == "ar" %}إتمام الطلب{% else %}Proceed to Checkout{% endif %}</button>
-            <div class="checkout-warning" id="checkoutWarningText">{% if request.GET.lang == "ar" %}يرجى الموافقة على الشروط والأحكام أعلاه للمتابعة.{% else %}Please agree to the Terms &amp; Conditions above to continue.{% endif %}</div>
+            <div class="checkout-warning" id="checkoutWarningText">{% if request.GET.lang == "ar" %}يرجى الموافقة على الشروط والأحكام أعلاه للمتابعة.{% else %}Please agree to the Terms & Conditions above to continue.{% endif %}</div>
         </div>
     </div>
 
-    <!-- Terms & Conditions Modal -->
+    <!-- Terms & Conditions Modal (Loads on Click from /terms/ for SEO) -->
     <div class="terms-modal-overlay" id="termsModalOverlay">
         <div class="terms-modal-box">
             <div class="terms-modal-header">
-                <h3>{% if request.GET.lang == "ar" %}الشروط والأحكام{% else %}TERMS &amp; CONDITIONS{% endif %}</h3>
-                <button class="close-drawer" onclick="closeTermsModal()">&times;</button>
+                <h3>{% if request.GET.lang == "ar" %}الشروط والأحكام{% else %}TERMS & CONDITIONS{% endif %}</h3>
+                <button class="close-drawer" onclick="closeTermsModal()">×</button>
             </div>
-            <div class="terms-modal-body">
-                <p><strong>Last Updated:</strong> September 2026<br><strong>Brand:</strong> BY CHEF SARA<br><strong>Jurisdiction:</strong> United Arab Emirates</p>
-                
-                <h4>1. General &amp; Acceptance of Terms</h4>
-                <p>By accessing this website, placing an order, or making payment to BY CHEF SARA ("we", "us", "our", or "the brand"), you confirm that you are at least 18 years of age (or have parental/guardian consent) and agree to be bound by these Terms &amp; Conditions in full. If you do not agree with any part of these Terms, please do not proceed with your order.</p>
-
-                <h4>2. Nature of Artisanal Food Products</h4>
-                <p>All products offered by BY CHEF SARA are handcrafted food items prepared fresh in small batches without artificial preservatives. Because items are artisanal: natural variations in color, texture, shape, garnish, and appearance between batches are customary and expected. Variations that do not compromise food safety, taste, or core product integrity do not constitute a defect or failure of specification.</p>
-
-                <h4>3. All Sales Final (No Returns &amp; No Refunds)</h4>
-                <p>In compliance with international food hygiene regulations and UAE consumer protection practices for perishable goods: all food sales are final. We do not accept returns, cancellations, exchanges, or refund requests once an order has been prepared or dispatched. Refunds or exchanges are not provided for personal taste preferences, change of mind, partial consumption, recipient unavailability, or delivery delays caused by external courier factors beyond our reasonable control.</p>
-
-                <h4>4. Transit Damage &amp; Verification Policy</h4>
-                <p>We package every item with care to ensure it arrives in optimal condition. In the rare event an item is visibly damaged, cracked, or leaking upon arrival: Reporting Window: You must report the issue within two (2) hours of confirmed delivery by contacting our customer care team via WhatsApp or email at hello@bychefsara.com. Required Evidence: Clear, high-resolution photographs and/or video of the unopened product, outer packaging, shipping label, and the specific damage or leak must be provided. Remedy: Once verified as damage occurring prior to delivery acceptance, BY CHEF SARA will, at our election, provide an immediate priority replacement or a refund/store credit for the damaged item.</p>
-
-                <h4>5. Discretionary Review for Sealed Products</h4>
-                <p>Unopened, shelf-stable items in their original, tamper-evident packaging may be submitted for review within 48 hours of delivery. Any replacement, exchange, or store credit issued under this clause is evaluated on a strict case-by-case basis at our sole discretion.</p>
-
-                <h4>6. Cash on Delivery (COD) &amp; Security Deposits</h4>
-                <p>Orders placed under Cash on Delivery (COD) may require a non-refundable security deposit at checkout, as disclosed prior to payment confirmation. This deposit covers direct preparation, packaging, and perishable ingredients dedicated to your order. Forfeiture: If a customer arbitrarily rejects delivery, cancels after kitchen preparation has commenced, or fails to pay the outstanding balance to the courier upon arrival, the security deposit is forfeited in full.</p>
-
-                <h4>7. Order Acceptance, Modifications &amp; Cancellations by Us</h4>
-                <p>Confirmation receipts generated at checkout do not constitute a binding acceptance of an order. We reserve the right to limit, decline, or cancel any order prior to dispatch due to ingredient unavailability, pricing or listing errors, delivery zone restrictions, or suspected fraudulent activity.</p>
-
-                <h4>8. Pricing, Currency &amp; Availability</h4>
-                <p>All prices are displayed in UAE Dirhams (AED) and include Value Added Tax (VAT) where applicable by UAE law. Prices, active promotions, and product availability are subject to change without prior notice.</p>
-
-                <h4>9. Delivery &amp; Recipient Availability</h4>
-                <p>Delivery timeframes provided at checkout are estimates and cannot be strictly guaranteed due to traffic, weather, or third-party courier dispatch conditions. The customer is solely responsible for providing complete and accurate delivery details.</p>
-
-                <h4>10. Storage &amp; Product Handling After Delivery</h4>
-                <p>Once delivered, full legal responsibility for correct storage, refrigeration, and temperature control rests entirely with the customer. Perishable items must be refrigerated or frozen immediately in accordance with product label instructions.</p>
-
-                <h4>11. Allergen Declaration &amp; Kitchen Notice</h4>
-                <p>Our kitchen prepares items that contain or may come into contact with common allergens, including tree nuts, peanuts, dairy, eggs, soy, sesame, and gluten. Complete ingredient declarations are available upon request and listed on product pages.</p>
-
-                <h4>12. Promotional Offers &amp; Discount Codes</h4>
-                <p>Promo codes are valid only within their stated promotional period, may not be combined with other offers unless explicitly stated, and carry no monetary cash surrender value.</p>
-
-                <h4>13. Catering &amp; Large Custom Orders</h4>
-                <p>Catering bookings, bespoke dessert tables, and large corporate orders require custom written confirmation and an advance deposit. Deposits for catering orders cancelled inside the non-refundable window will not be refunded.</p>
-
-                <h4>14. Product Photography &amp; Visual Representation</h4>
-                <p>Photographs, illustrations, and digital media displayed on our website and social channels are for illustrative purposes. Subtle visual differences in finish, color tone, or packaging may occur.</p>
-
-                <h4>15. Intellectual Property</h4>
-                <p>All website content—including the brand name BY CHEF SARA, logos, culinary formulas, text, graphics, photography, and brand collateral—is the exclusive intellectual property of BY CHEF SARA and protected under UAE and international copyright laws.</p>
-
-                <h4>16. Limitation of Liability</h4>
-                <p>To the fullest extent permitted under UAE law, BY CHEF SARA’s total financial liability for any claim arising out of or related to an order shall not exceed the actual purchase price paid by the customer for that specific order.</p>
-
-                <h4>17. Governing Law &amp; Dispute Resolution</h4>
-                <p>These Terms &amp; Conditions are governed by and construed in accordance with the laws of the United Arab Emirates. Any dispute, claim, or controversy arising out of or relating to these Terms shall be subject to the exclusive jurisdiction of the competent courts of the United Arab Emirates.</p>
-
-                <h4>18. Amendments &amp; Customer Support</h4>
-                <p>We reserve the right to revise or update these Terms &amp; Conditions at our discretion. For questions regarding our products, orders, or these Terms &amp; Conditions, please contact us at hello@bychefsara.com.</p>
-            </div>
+            <div class="terms-modal-body" id="termsModalBody"></div>
         </div>
     </div>
 
@@ -410,10 +355,10 @@
         <div class="checkout-modal">
             <div class="modal-header">
                 <h3>{% if request.GET.lang == "ar" %}إتمام الطلب{% else %}Checkout{% endif %}</h3>
-                <button class="close-drawer" onclick="closeCheckoutModal()">&times;</button>
+                <button class="close-drawer" onclick="closeCheckoutModal()">×</button>
             </div>
             <div class="modal-body">
-                <div class="modal-section-title">{% if request.GET.lang == "ar" %}تفاصيل الاتصال والتوصيل{% else %}Contact &amp; Delivery Details{% endif %}</div>
+                <div class="modal-section-title">{% if request.GET.lang == "ar" %}تفاصيل الاتصال والتوصيل{% else %}Contact & Delivery Details{% endif %}</div>
                 <div class="form-row-grid">
                     <div class="form-group"><label>{% if request.GET.lang == "ar" %}الاسم الكامل{% else %}Full name{% endif %}</label><input type="text" id="custName" class="form-control" required placeholder="{% if request.GET.lang == 'ar' %}الاسم الكامل{% else %}Your name{% endif %}"></div>
                     <div class="form-group"><label>{% if request.GET.lang == "ar" %}رقم الهاتف / واتساب{% else %}Phone / WhatsApp{% endif %}</label><input type="tel" id="custPhone" class="form-control" required placeholder="+971 XX XXX XXXX" oninput="this.value = this.value.replace(/[^0-9+\s-]/g, '')"></div>
@@ -454,7 +399,7 @@
                 <div class="summary-box" id="modalSummaryBox"></div>
 
                 <div class="modal-terms-note">
-                    ✓ {% if request.GET.lang == "ar" %}لقد وافقت على <a onclick="openTermsModal()" style="color:var(--burgundy); text-decoration:underline; cursor:pointer;">الشروط والأحكام</a> الخاصة بنا في سلتك.{% else %}You agreed to our <a onclick="openTermsModal()" style="color:var(--burgundy); text-decoration:underline; cursor:pointer;">Terms &amp; Conditions</a> in your cart.{% endif %}
+                    ✓ {% if request.GET.lang == "ar" %}لقد وافقت على <a onclick="openTermsModal()" style="color:var(--burgundy); text-decoration:underline; cursor:pointer;">الشروط والأحكام</a> الخاصة بنا في سلتك.{% else %}You agreed to our <a onclick="openTermsModal()" style="color:var(--burgundy); text-decoration:underline; cursor:pointer;">Terms & Conditions</a> in your cart.{% endif %}
                 </div>
 
                 <button type="button" class="whatsapp-btn" id="ziinaPaymentBtn" style="background-color: #2E7D32;" onclick="placeZiinaOrder()">
@@ -480,7 +425,7 @@
                     <div class="logo-emblem"></div>
                     <div class="logo-text" style="color: #FAF3E0;">BY CHEF <span>SARA</span></div>
                 </div>
-                <p>{% if request.GET.lang == "ar" %}كنوز مغربية، مصنوعة يدوياً بكميات صغيرة — العين، الإمارات العربية المتحدة.{% else %}Moroccan treasures, handcrafted in small batches &mdash; Al Ain, UAE.{% endif %}</p>
+                <p>{% if request.GET.lang == "ar" %}كنوز مغربية، مصنوعة يدوياً بكميات صغيرة — العين، الإمارات العربية المتحدة.{% else %}Moroccan treasures, handcrafted in small batches — Al Ain, UAE.{% endif %}</p>
             </div>
             <div class="footer-col">
                 <h4>{% if request.GET.lang == "ar" %}تسوق{% else %}Shop{% endif %}</h4>
@@ -493,16 +438,16 @@
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>{% if request.GET.lang == "ar" %}الشركة والسياسات{% else %}Company &amp; Policies{% endif %}</h4>
+                <h4>{% if request.GET.lang == "ar" %}الشركة والسياسات{% else %}Company & Policies{% endif %}</h4>
                 <ul class="footer-links-list">
                     <li><a href="{% url 'home' %}#about-section">{% if request.GET.lang == "ar" %}تعرف على الشيف{% else %}Meet the Chef{% endif %}</a></li>
                     <li><a href="{% url 'home' %}#catering-section">{% if request.GET.lang == "ar" %}طلبات الحفلات{% else %}Catering Inquiries{% endif %}</a></li>
-                    <li><a onclick="openTermsModal()">{% if request.GET.lang == "ar" %}الشروط والأحكام{% else %}Terms &amp; Conditions{% endif %}</a></li>
+                    <li><a href="{% url 'terms' %}" onclick="event.preventDefault(); openTermsModal();">{% if request.GET.lang == "ar" %}الشروط والأحكام{% else %}Terms & Conditions{% endif %}</a></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <div>&copy; 2026 By Chef Sara. Handcrafted in the UAE</div>
+            <div>© 2026 By Chef Sara. Handcrafted in the UAE</div>
             <div>Al Ain, United Arab Emirates</div>
         </div>
     </footer>
@@ -512,10 +457,8 @@
         const activePromos = {{ promo_dict|safe|default:"{}" }};
         const adminShippingRates = {{ shipping_dict|safe|default:"[]" }};
         const defaultShippingFee = {{ default_shipping|default:25.00 }};
-        
-        // --- NEW: Load the array of UAE-only product names from the backend ---
-        const uaeOnlyNames = {{ uae_only_names|safe|default:"[]" }}; 
-        
+        const uaeOnlyNames = {{ uae_only_names|safe|default:"[]" }};
+
         let currentShippingFee = defaultShippingFee;
 
         let cart = [];
@@ -527,12 +470,13 @@
 
         let appliedDiscountPercent = 0;
         let appliedPromoName = '';
-        
+
         let locationVerified = false;
         let selectedLat = '';
         let selectedLng = '';
         let selectedCountry = '';
-        
+        let termsLoaded = false;
+
         document.addEventListener("DOMContentLoaded", function() {
             updateCartUI();
             toggleCheckoutButton();
@@ -541,26 +485,48 @@
         function saveCart() { localStorage.setItem('chef_sara_cart', JSON.stringify(cart)); }
         function toggleMobileMenu() { document.getElementById('mobileDrawer').classList.toggle('open'); }
         function toggleCart() { let drawer = document.getElementById('cartDrawer'); drawer.classList.toggle('open'); document.getElementById('cartOverlay').style.display = drawer.classList.contains('open') ? 'block' : 'none'; }
-        
-        function openTermsModal() { document.getElementById('termsModalOverlay').style.display = 'flex'; }
+
+        function openTermsModal() {
+            document.getElementById('termsModalOverlay').style.display = 'flex';
+            if (!termsLoaded) {
+                const bodyEl = document.getElementById('termsModalBody');
+                bodyEl.innerHTML = '<p style="text-align:center; padding: 30px 0;">Loading Terms & Conditions...</p>';
+                fetch('{% url "terms" %}')
+                    .then(res => res.text())
+                    .then(html => {
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(html, 'text/html');
+                        const content = doc.getElementById('terms-legal-content');
+                        if (content) {
+                            bodyEl.innerHTML = content.innerHTML;
+                            termsLoaded = true;
+                        } else {
+                            bodyEl.innerHTML = '<p>Unable to load Terms & Conditions. <a href="{% url "terms" %}" target="_blank" style="color:var(--burgundy); text-decoration:underline;">View full page here</a>.</p>';
+                        }
+                    })
+                    .catch(() => {
+                        bodyEl.innerHTML = '<p>Unable to load Terms & Conditions. <a href="{% url "terms" %}" target="_blank" style="color:var(--burgundy); text-decoration:underline;">View full page here</a>.</p>';
+                    });
+            }
+        }
         function closeTermsModal() { document.getElementById('termsModalOverlay').style.display = 'none'; }
 
-        function decreaseQty(btn) { 
-            let span = btn.parentElement.querySelector('.qty-num'); 
+        function decreaseQty(btn) {
+            let span = btn.parentElement.querySelector('.qty-num');
             let val = parseInt(span.textContent);
-            if (val > 1) span.textContent = val - 1; 
+            if (val > 1) span.textContent = val - 1;
         }
-        function increaseQty(btn, max) { 
-            let span = btn.parentElement.querySelector('.qty-num'); 
+        function increaseQty(btn, max) {
+            let span = btn.parentElement.querySelector('.qty-num');
             let val = parseInt(span.textContent);
-            if (val < max) span.textContent = val + 1; 
+            if (val < max) span.textContent = val + 1;
         }
         function addToCart(name, price, maxStock, btn) {
             let qty = parseInt(btn.closest('.product-card').querySelector('.qty-num').textContent);
             let existing = cart.find(i => i.name === name);
-            if ((existing ? existing.quantity : 0) + qty > maxStock) { 
-                alert("{% if request.GET.lang == 'ar' %}عذراً، وصلت للحد الأقصى للمخزون.{% else %}Stock limit reached.{% endif %}"); 
-                return; 
+            if ((existing ? existing.quantity : 0) + qty > maxStock) {
+                alert("{% if request.GET.lang == 'ar' %}عذراً، وصلت للحد الأقصى للمخزون.{% else %}Stock limit reached.{% endif %}");
+                return;
             }
             if (existing) existing.quantity += qty; else cart.push({ name, price, quantity: qty });
             saveCart(); updateCartUI(); toggleCart();
@@ -579,7 +545,7 @@
         }
 
         function removeFromCart(name) { cart = cart.filter(i => i.name !== name); saveCart(); updateCartUI(); }
-        
+
         function updateCartUI() {
             let container = document.getElementById('cartItemsContainer'), count = 0, subtotal = 0;
             if (cart.length === 0) {
@@ -588,8 +554,6 @@
                 container.innerHTML = '';
                 cart.forEach(item => {
                     count += item.quantity; subtotal += item.price * item.quantity;
-                    
-                    // Add a tiny UAE ONLY badge directly in the cart next to restricted items
                     let uaeBadge = uaeOnlyNames.includes(item.name) ? `<span style="font-size:0.65rem; background:#FFEBEE; color:#C62828; padding:2px 6px; border-radius:3px; margin-left:6px; font-weight:600;">{% if request.GET.lang == 'ar' %}توصيل الإمارات فقط{% else %}UAE ONLY{% endif %}</span>` : '';
 
                     container.innerHTML += `
@@ -613,12 +577,12 @@
             document.getElementById('cart-count').textContent = count;
             document.getElementById('sticky-order-count').textContent = count;
             document.getElementById('cartSubtotal').textContent = 'AED ' + subtotal.toFixed(2);
-            
+
             let freeDeliveryMsg = "{% if request.GET.lang == 'ar' %}🎉 مؤهل لتوصيل مجاني!{% else %}🎉 You qualify for free delivery!{% endif %}";
             let addMoreMsg = `{% if request.GET.lang == 'ar' %}أضف AED ${(650 - subtotal).toFixed(2)} للحصول على توصيل مجاني{% else %}Add AED ${(650 - subtotal).toFixed(2)} more for free delivery{% endif %}`;
             document.getElementById('deliveryNotice').textContent = subtotal >= 650 ? freeDeliveryMsg : addMoreMsg;
-            
-            updateModalSummary(); // Refresh checkout screen if an item is modified
+
+            updateModalSummary();
         }
 
         function toggleCheckoutButton() {
@@ -652,12 +616,12 @@
             }
         }
 
-        function openCheckoutModal() { 
-            if (cart.length === 0) return; 
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
             if (!document.getElementById('termsAgreeCheckbox').checked) return;
-            toggleCart(); 
+            toggleCart();
             updateModalSummary();
-            document.getElementById('checkoutModalOverlay').style.display = 'flex'; 
+            document.getElementById('checkoutModalOverlay').style.display = 'flex';
         }
 
         function calculateShippingForLocation(locationString) {
@@ -672,7 +636,7 @@
                     if (locNormalized.includes(kwNorm)) {
                         currentShippingFee = rateObj.fee;
                         matched = true;
-                        break; 
+                        break;
                     }
                 }
                 if (matched) break;
@@ -699,26 +663,25 @@
 
             let deliveryFee = subtotal >= 650 ? 0 : currentShippingFee;
             html += `<div class="summary-line"><span>{% if request.GET.lang == 'ar' %}التوصيل{% else %}Delivery{% endif %}</span><span>${deliveryFee === 0 ? '{% if request.GET.lang == 'ar' %}مجاني{% else %}Free{% endif %}' : 'AED ' + deliveryFee.toFixed(2)}</span></div>`;
-            
-            let vatRate = 0.05; 
+
+            let vatRate = 0.05;
             let isUae = true;
             if (selectedCountry) {
                 let lowerCountry = selectedCountry.toLowerCase();
                 isUae = lowerCountry.includes('united arab emirates') || lowerCountry.includes('uae');
                 if (!isUae) {
-                    vatRate = 0.15; // 15% for other GCC countries
+                    vatRate = 0.15;
                 }
             }
-            
+
             let taxableAmount = (subtotal - discountAmount) + deliveryFee;
             let vatAmount = taxableAmount * vatRate;
-            
+
             html += `<div class="summary-line"><span>{% if request.GET.lang == 'ar' %}الضريبة{% else %}VAT{% endif %} (${vatRate * 100}%)</span><span>AED ${vatAmount.toFixed(2)}</span></div>`;
 
             let total = taxableAmount + vatAmount;
             html += `<div class="summary-total"><span>{% if request.GET.lang == 'ar' %}الإجمالي{% else %}Total{% endif %}</span><span>AED ${total.toFixed(2)}</span></div>`;
-            
-            // --- NEW: UAE ONLY VISUAL WARNING ---
+
             let hasUaeOnlyItem = cart.some(item => uaeOnlyNames.includes(item.name));
             if (hasUaeOnlyItem && selectedCountry && !isUae) {
                 html += `<div style="background-color: #FFEBEE; border: 1px solid #EF9A9A; border-radius: 4px; padding: 12px; margin-top: 15px; color: #C62828; font-size: 0.8rem; text-align: center; line-height: 1.4;">
@@ -748,28 +711,28 @@
                         let lon = results[0].lon;
                         let displayName = results[0].display_name.toLowerCase();
                         let allowed = ['united arab emirates', 'saudi arabia', 'qatar', 'bahrain', 'kuwait', 'oman', 'uae', 'ksa'];
-                        
+
                         let found = allowed.some(c => displayName.includes(c));
                         if (found) {
                             locationVerified = true;
                             selectedLat = lat;
                             selectedLng = lon;
                             selectedCountry = results[0].display_name;
-                            
+
                             let iframe = document.getElementById('googleMapFrame');
                             iframe.src = "https://maps.google.com/maps?q=" + lat + "," + lon + "&z=15&output=embed";
                             document.getElementById('custAddress').value = query;
-                            
+
                             statusEl.style.color = 'var(--burgundy)';
                             statusEl.innerHTML = `<strong>Verified Location:</strong> ${results[0].display_name} ✅ (Eligible for GCC Delivery)`;
-                            
+
                             calculateShippingForLocation(selectedCountry);
                         } else {
                             locationVerified = false;
                             selectedCountry = '';
                             statusEl.style.color = '#7A2E2A';
                             statusEl.innerHTML = `<strong>Sorry, we can't deliver to this location</strong> ❌. We only deliver to UAE, Saudi Arabia, Qatar, Bahrain, Kuwait, and Oman.`;
-                            updateModalSummary(); 
+                            updateModalSummary();
                         }
                     } else {
                         locationVerified = false;
@@ -784,7 +747,7 @@
                 alert("Geolocation is not supported by your browser");
                 return;
             }
-            
+
             let statusEl = document.getElementById('mapCountryStatus');
             statusEl.style.color = 'var(--wood)';
             statusEl.innerHTML = "Detecting your exact GPS location...";
@@ -793,7 +756,7 @@
                 function(position) {
                     let lat = position.coords.latitude;
                     let lng = position.coords.longitude;
-                    
+
                     let iframe = document.getElementById('googleMapFrame');
                     iframe.src = "https://maps.google.com/maps?q=" + lat + "," + lng + "&z=15&output=embed";
 
@@ -803,17 +766,17 @@
                             let country = data.address && data.address.country ? data.address.country : '';
                             let fullLocation = data.display_name || country;
                             let allowedCountries = ['United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Bahrain', 'Kuwait', 'Oman'];
-                            
+
                             if (allowedCountries.includes(country) || allowedCountries.includes(fullLocation)) {
                                 locationVerified = true;
                                 selectedLat = lat;
                                 selectedLng = lng;
                                 selectedCountry = fullLocation;
-                                
+
                                 document.getElementById('custAddress').value = fullLocation;
                                 statusEl.style.color = 'var(--burgundy)';
                                 statusEl.innerHTML = `<strong>Detected GPS Location:</strong> ${country} ✅`;
-                                
+
                                 calculateShippingForLocation(selectedCountry);
                             } else {
                                 locationVerified = false;
@@ -837,22 +800,21 @@
             try {
                 if (!locationVerified || !selectedLat || !selectedLng) {
                     alert("{% if request.GET.lang == 'ar' %}يرجى تحديد الموقع من الخريطة.{% else %}Please select the location from the map.{% endif %}");
-                    
+
                     let mapInput = document.getElementById('mapSearchInput');
                     mapInput.style.border = "2px solid #7A2E2A";
                     setTimeout(() => { mapInput.style.border = "1px solid var(--line)"; }, 3000);
-                    return; 
+                    return;
                 }
 
                 let allowedCountries = ['United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Bahrain', 'Kuwait', 'Oman'];
                 let isAllowed = allowedCountries.some(c => selectedCountry.toLowerCase().includes(c.toLowerCase()));
-                
+
                 if (!isAllowed) {
                     alert("{% if request.GET.lang == 'ar' %}عذراً، لا يمكننا التوصيل إلى هذا الموقع.{% else %}Sorry, we can't deliver to this location.{% endif %}");
                     return;
                 }
-                
-                // --- NEW: HARD BLOCK CHECKOUT FOR UAE ONLY ITEMS ---
+
                 let hasUaeOnlyItem = cart.some(item => uaeOnlyNames.includes(item.name));
                 let isUae = selectedCountry.toLowerCase().includes('united arab emirates') || selectedCountry.toLowerCase().includes('uae');
                 if (hasUaeOnlyItem && !isUae) {
@@ -863,10 +825,10 @@
                 let name = document.getElementById('custName').value;
                 let phone = document.getElementById('custPhone').value;
                 let addr = document.getElementById('custAddress').value;
-                
-                if (!name || !phone || !addr) { 
-                    alert("{% if request.GET.lang == 'ar' %}يرجى ملء تفاصيل الاتصال والتوصيل.{% else %}Please fill in your contact & delivery details.{% endif %}"); 
-                    return; 
+
+                if (!name || !phone || !addr) {
+                    alert("{% if request.GET.lang == 'ar' %}يرجى ملء تفاصيل الاتصال والتوصيل.{% else %}Please fill in your contact & delivery details.{% endif %}");
+                    return;
                 }
 
                 let subtotal = 0;
@@ -875,19 +837,19 @@
                 if (typeof appliedDiscountPercent !== 'undefined' && appliedDiscountPercent > 0) {
                     discountAmount = (subtotal * appliedDiscountPercent) / 100;
                 }
-                
+
                 let deliveryFee = subtotal >= 650 ? 0 : currentShippingFee;
-                
+
                 let vatRate = 0.05;
                 let lowerCountry = selectedCountry.toLowerCase();
-                if (lowerCountry.includes('saudi arabia') || lowerCountry.includes('ksa') || 
-                    lowerCountry.includes('qatar') || lowerCountry.includes('bahrain') || 
+                if (lowerCountry.includes('saudi arabia') || lowerCountry.includes('ksa') ||
+                    lowerCountry.includes('qatar') || lowerCountry.includes('bahrain') ||
                     lowerCountry.includes('kuwait') || lowerCountry.includes('oman')) {
                     vatRate = 0.15;
                 } else {
                     vatRate = 0.05;
                 }
-                
+
                 let taxableAmount = (subtotal - discountAmount) + deliveryFee;
                 let vatAmount = taxableAmount * vatRate;
                 let total = taxableAmount + vatAmount;
@@ -924,7 +886,7 @@
                 })
                 .then(data => {
                     if (data.success && data.redirect_url) {
-                        cart = []; 
+                        cart = [];
                         saveCart();
                         window.location.href = data.redirect_url;
                     } else {
