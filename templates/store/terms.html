@@ -1,0 +1,70 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Terms & Conditions — BY CHEF SARA{% endblock %}
+{% block meta_description %}Read the Terms & Conditions, delivery policy, and customer care terms for BY CHEF SARA handcrafted Moroccan pantry in the UAE.{% endblock %}
+
+{% block content %}
+<section style="max-width: 860px; margin: 50px auto; padding: 40px 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;">
+    <h1 style="font-size: 2.2rem; color: var(--ink); margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 14px;">
+        {% if request.GET.lang == "ar" %}الشروط والأحكام{% else %}Terms & Conditions{% endif %}
+    </h1>
+
+    <div id="terms-legal-content" style="font-size: 0.92rem; color: var(--ink-soft); line-height: 1.7;">
+        <p><strong>Last Updated:</strong> September 2026<br><strong>Brand:</strong> BY CHEF SARA<br><strong>Jurisdiction:</strong> United Arab Emirates</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">1. General & Acceptance of Terms</h4>
+        <p>By accessing this website, placing an order, or making payment to BY CHEF SARA ("we", "us", "our", or "the brand"), you confirm that you are at least 18 years of age (or have parental/guardian consent) and agree to be bound by these Terms & Conditions in full. If you do not agree with any part of these Terms, please do not proceed with your order.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">2. Nature of Artisanal Food Products</h4>
+        <p>All products offered by BY CHEF SARA are handcrafted food items prepared fresh in small batches without artificial preservatives. Because items are artisanal: natural variations in color, texture, shape, garnish, and appearance between batches are customary and expected. Variations that do not compromise food safety, taste, or core product integrity do not constitute a defect or failure of specification.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">3. All Sales Final (No Returns & No Refunds)</h4>
+        <p>In compliance with international food hygiene regulations and UAE consumer protection practices for perishable goods: all food sales are final. We do not accept returns, cancellations, exchanges, or refund requests once an order has been prepared or dispatched. Refunds or exchanges are not provided for personal taste preferences, change of mind, partial consumption, recipient unavailability, or delivery delays caused by external courier factors beyond our reasonable control.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">4. Transit Damage & Verification Policy</h4>
+        <p>We package every item with care to ensure it arrives in optimal condition. In the rare event an item is visibly damaged, cracked, or leaking upon arrival: Reporting Window: You must report the issue within two (2) hours of confirmed delivery by contacting our customer care team via WhatsApp or email at hello@bychefsara.com. Required Evidence: Clear, high-resolution photographs and/or video of the unopened product, outer packaging, shipping label, and the specific damage or leak must be provided. Remedy: Once verified as damage occurring prior to delivery acceptance, BY CHEF SARA will, at our election, provide an immediate priority replacement or a refund/store credit for the damaged item.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">5. Discretionary Review for Sealed Products</h4>
+        <p>Unopened, shelf-stable items in their original, tamper-evident packaging may be submitted for review within 48 hours of delivery. Any replacement, exchange, or store credit issued under this clause is evaluated on a strict case-by-case basis at our sole discretion.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">6. Cash on Delivery (COD) & Security Deposits</h4>
+        <p>Orders placed under Cash on Delivery (COD) may require a non-refundable security deposit at checkout, as disclosed prior to payment confirmation. This deposit covers direct preparation, packaging, and perishable ingredients dedicated to your order. Forfeiture: If a customer arbitrarily rejects delivery, cancels after kitchen preparation has commenced, or fails to pay the outstanding balance to the courier upon arrival, the security deposit is forfeited in full.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">7. Order Acceptance, Modifications & Cancellations by Us</h4>
+        <p>Confirmation receipts generated at checkout do not constitute a binding acceptance of an order. We reserve the right to limit, decline, or cancel any order prior to dispatch due to ingredient unavailability, pricing or listing errors, delivery zone restrictions, or suspected fraudulent activity.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">8. Pricing, Currency & Availability</h4>
+        <p>All prices are displayed in UAE Dirhams (AED) and include Value Added Tax (VAT) where applicable by UAE law. Prices, active promotions, and product availability are subject to change without prior notice.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">9. Delivery & Recipient Availability</h4>
+        <p>Delivery timeframes provided at checkout are estimates and cannot be strictly guaranteed due to traffic, weather, or third-party courier dispatch conditions. The customer is solely responsible for providing complete and accurate delivery details.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">10. Storage & Product Handling After Delivery</h4>
+        <p>Once delivered, full legal responsibility for correct storage, refrigeration, and temperature control rests entirely with the customer. Perishable items must be refrigerated or frozen immediately in accordance with product label instructions.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">11. Allergen Declaration & Kitchen Notice</h4>
+        <p>Our kitchen prepares items that contain or may come into contact with common allergens, including tree nuts, peanuts, dairy, eggs, soy, sesame, and gluten. Complete ingredient declarations are available upon request and listed on product pages.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">12. Promotional Offers & Discount Codes</h4>
+        <p>Promo codes are valid only within their stated promotional period, may not be combined with other offers unless explicitly stated, and carry no monetary cash surrender value.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">13. Catering & Large Custom Orders</h4>
+        <p>Catering bookings, bespoke dessert tables, and large corporate orders require custom written confirmation and an advance deposit. Deposits for catering orders cancelled inside the non-refundable window will not be refunded.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">14. Product Photography & Visual Representation</h4>
+        <p>Photographs, illustrations, and digital media displayed on our website and social channels are for illustrative purposes. Subtle visual differences in finish, color tone, or packaging may occur.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">15. Intellectual Property</h4>
+        <p>All website content—including the brand name BY CHEF SARA, logos, culinary formulas, text, graphics, photography, and brand collateral—is the exclusive intellectual property of BY CHEF SARA and protected under UAE and international copyright laws.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">16. Limitation of Liability</h4>
+        <p>To the fullest extent permitted under UAE law, BY CHEF SARA’s total financial liability for any claim arising out of or related to an order shall not exceed the actual purchase price paid by the customer for that specific order.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">17. Governing Law & Dispute Resolution</h4>
+        <p>These Terms & Conditions are governed by and construed in accordance with the laws of the United Arab Emirates. Any dispute, claim, or controversy arising out of or relating to these Terms shall be subject to the exclusive jurisdiction of the competent courts of the United Arab Emirates.</p>
+
+        <h4 style="font-size: 1.1rem; color: var(--ink); margin-top: 18px; margin-bottom: 6px;">18. Amendments & Customer Support</h4>
+        <p>We reserve the right to revise or update these Terms & Conditions at our discretion. For questions regarding our products, orders, or these Terms & Conditions, please contact us at hello@bychefsara.com.</p>
+    </div>
+</section>
+{% endblock %}
