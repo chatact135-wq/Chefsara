@@ -1,13 +1,18 @@
 import os
 import json
+import hmac
+import hashlib
 import requests
-from django.http import JsonResponse
+from django.conf import settings
+from django.http import JsonResponse, HttpResponse, HttpResponseForbidden
 from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Product, Category, HeroSlide, MenuItem, SiteContent, PromoCode, CateringInquiry, ContactInquiry, ShippingRate, Order
 
 # --- ZIINA API KEY ---
 ZIINA_API_KEY = os.environ.get('ZIINA_API_KEY', 'O9Uf/VlL49DsIarGi1UzZA2IwqSEcYNa2EtECMNcJuyjAcSNtY/19FvToVb6831H')
+
 
 def get_smart_shipping_dict():
     shipping_rates = ShippingRate.objects.filter(is_active=True)
@@ -24,6 +29,7 @@ def get_smart_shipping_dict():
         })
     return json.dumps(rates_list)
 
+
 def get_uae_only_names():
     names = []
     for p in Product.objects.filter(uae_only=True):
@@ -31,6 +37,7 @@ def get_uae_only_names():
         if p.name_ar:
             names.append(p.name_ar)
     return json.dumps(names)
+
 
 def home_view(request):
     if request.method == 'POST':
@@ -66,12 +73,13 @@ def home_view(request):
     }
     return render(request, 'store/index.html', context)
 
+
 def product_detail_view(request, product_slug):
     product = get_object_or_404(Product, slug=product_slug)
     categories = Category.objects.all().order_by('sort_order')
     promo_codes = PromoCode.objects.filter(is_active=True)
     promo_dict = {p.code.upper(): p.discount_percentage for p in promo_codes}
-    
+
     related_products = list(Product.objects.filter(category=product.category).exclude(id=product.id)[:3])
     if len(related_products) < 3:
         needed = 3 - len(related_products)
@@ -90,10 +98,11 @@ def product_detail_view(request, product_slug):
     }
     return render(request, 'store/product_detail.html', context)
 
+
 def category_detail_view(request, category_slug):
     category = get_object_or_404(Category, slug=category_slug)
-    categories = Category.objects.all().order_by('sort_order') 
-    products = category.products.all() 
+    categories = Category.objects.all().order_by('sort_order')
+    products = category.products.all()
     promo_codes = PromoCode.objects.filter(is_active=True)
     promo_dict = {p.code.upper(): p.discount_percentage for p in promo_codes}
 
@@ -108,28 +117,64 @@ def category_detail_view(request, category_slug):
     }
     return render(request, 'store/category_detail.html', context)
 
+
+def terms_view(request):
+    categories = Category.objects.all().order_by('sort_order')
+    promo_codes = PromoCode.objects.filter(is_active=True)
+    promo_dict = {p.code.upper(): p.discount_percentage for p in promo_codes}
+
+    context = {
+        'categories': categories,
+        'promo_dict': promo_dict,
+        'shipping_dict': get_smart_shipping_dict(),
+        'default_shipping': 25.00,
+        'uae_only_names': get_uae_only_names(),
+    }
+    return render(request, 'store/terms.html', context)
+
+
+def robots_txt_view(request):
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /process-ziina-payment/",
+        "Disallow: /payment-success/",
+        "Disallow: /payment-failure/",
+        "Disallow: /webhooks/",
+        "",
+        "Sitemap: https://bychefsara.com/sitemap.xml",
+    ]
+    return HttpResponse("\n".join(lines), content_type="text/plain")
+
+
 @csrf_exempt
 def process_ziina_payment(request):
     if request.method == 'POST':
         try:
             data = json.loads(request.body)
             total_amount = float(data.get('total_amount', 0))
-            amount_in_fils = int(total_amount * 100)
-
             cart_items = data.get('cart_items', [])
+            customer_name = str(data.get('customer_name', '')).strip()
+            customer_phone = str(data.get('customer_phone', '')).strip()
+            raw_address = str(data.get('customer_address', '')).strip()
+
+            # Block empty/bot ghost orders before saving to database
+            if total_amount <= 0 or not cart_items or not customer_name or not customer_phone:
+                return JsonResponse({'success': False, 'error': 'Invalid or incomplete order details.'}, status=400)
+
+            amount_in_fils = int(round(total_amount * 100))
             cart_text = "\n".join([f"{item['quantity']}x {item['name']} (AED {item['price']})" for item in cart_items])
-            
-            raw_address = data.get('customer_address', 'Unknown')
+
             lat = data.get('latitude', '')
             lng = data.get('longitude', '')
-            
+
             final_address = raw_address
             if lat and lng:
                 final_address += f"\n\n--- EXACT MAP PIN ---\nCoordinates: {lat}, {lng}\nGoogle Maps: https://maps.google.com/?q={lat},{lng}"
 
             new_order = Order.objects.create(
-                customer_name=data.get('customer_name', 'Unknown'),
-                customer_phone=data.get('customer_phone', 'Unknown'),
+                customer_name=customer_name,
+                customer_phone=customer_phone,
                 customer_address=final_address,
                 cart_summary=cart_text,
                 total_amount=total_amount,
@@ -144,15 +189,15 @@ def process_ziina_payment(request):
                 "success_url": request.build_absolute_uri(f'/payment-success/?ref={new_order.order_id}'),
                 "cancel_url": request.build_absolute_uri('/payment-failure/'),
                 "failure_url": request.build_absolute_uri('/payment-failure/'),
-                "test": False  
+                "test": False
             }
             headers = {
                 "Authorization": f"Bearer {ZIINA_API_KEY}",
                 "Content-Type": "application/json"
             }
-            
+
             response = requests.post(url, json=payload, headers=headers)
-            
+
             try:
                 response_data = response.json()
                 if 'redirect_url' in response_data:
@@ -161,11 +206,41 @@ def process_ziina_payment(request):
                     return JsonResponse({'success': False, 'error': response.text})
             except Exception:
                 return JsonResponse({'success': False, 'error': response.text})
-                
+
         except Exception as e:
             return JsonResponse({'success': False, 'error': str(e)})
-            
+
     return JsonResponse({'success': False, 'error': 'Invalid Request'})
+
+
+@csrf_exempt
+@require_POST
+def ziina_webhook(request):
+    ziina_signature = request.headers.get('x-ziina-signature')
+    if not ziina_signature or not settings.ZIINA_WEBHOOK_SECRET:
+        return HttpResponseForbidden("Missing signature or webhook secret")
+
+    payload = request.body
+    secret = settings.ZIINA_WEBHOOK_SECRET.encode('utf-8')
+    expected_signature = hmac.new(
+        key=secret,
+        msg=payload,
+        digestmod=hashlib.sha256
+    ).hexdigest()
+
+    if not hmac.compare_digest(ziina_signature, expected_signature):
+        return HttpResponseForbidden("Invalid signature")
+
+    try:
+        event = json.loads(payload)
+        if event.get('type') == 'payment.succeeded':
+            order_id = event.get('data', {}).get('order_id')
+            if order_id:
+                Order.objects.filter(order_id=order_id).update(is_paid=True)
+        return HttpResponse(status=200)
+    except json.JSONDecodeError:
+        return HttpResponse(status=400)
+
 
 def payment_success(request):
     ref = request.GET.get('ref')
@@ -177,6 +252,7 @@ def payment_success(request):
         except Exception:
             pass
     return render(request, 'store/success.html', {'message': 'Thank you! Your payment was successful and your order is confirmed.'})
+
 
 def payment_failure(request):
     return render(request, 'store/failure.html', {'message': 'Your payment was cancelled or failed. Please try again.'})
