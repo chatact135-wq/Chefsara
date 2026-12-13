@@ -1,7 +1,37 @@
 {% extends 'store/base.html' %}
 {% load static %}
 
-{% block title %}{% if request.GET.lang == 'ar' and product.name_ar %}{{ product.name_ar }}{% else %}{{ product.name }}{% endif %} — By Chef Sara{% endblock %}
+{% block title %}{% if request.GET.lang == 'ar' and product.name_ar %}{{ product.name_ar }} — اطلب أونلاين في الإمارات | BY CHEF SARA{% else %}{{ product.name }} — Buy Online in UAE | BY CHEF SARA{% endif %}{% endblock %}
+
+{% block meta_description %}{% if request.GET.lang == 'ar' and product.description_ar %}{{ product.description_ar|striptags|truncatechars:140 }} مصنوع يدوياً في العين، الإمارات.{% else %}{{ product.description|striptags|truncatechars:140 }} Handcrafted in Al Ain, UAE. Fast UAE & GCC delivery.{% endif %}{% endblock %}
+
+{% block og_type %}product{% endblock %}
+{% block og_title %}{% if request.GET.lang == 'ar' and product.name_ar %}{{ product.name_ar }}{% else %}{{ product.name }}{% endif %} — BY CHEF SARA{% endblock %}
+{% block og_description %}{% if request.GET.lang == 'ar' and product.description_ar %}{{ product.description_ar|striptags|truncatechars:155 }}{% else %}{{ product.description|striptags|truncatechars:155 }}{% endif %}{% endblock %}
+{% block og_image %}{% if product.gallery_images.first %}{{ product.gallery_images.first.image.url }}{% else %}https://bychefsara.com{% static 'images/chef-sara-photo.jpg' %}{% endif %}{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "{{ product.name|escapejs }}",
+  {% if product.gallery_images.first %}"image": "{{ product.gallery_images.first.image.url }}",{% endif %}
+  "description": "{{ product.description|striptags|truncatechars:220|escapejs }}",
+  "brand": {
+    "@type": "Brand",
+    "name": "BY CHEF SARA"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://bychefsara.com{{ request.path }}",
+    "priceCurrency": "AED",
+    "price": "{{ product.price }}",
+    "availability": "{% if product.is_published %}https://schema.org/InStock{% else %}https://schema.org/PreOrder{% endif %}"
+  }
+}
+</script>
+{% endblock %}
 
 {% block extra_css %}
     /* === PRODUCT DETAIL PAGE STYLES === */
@@ -75,7 +105,6 @@
 {% block content %}
     <!-- Product Detail Section -->
     <div class="product-detail-container">
-        <!-- Fades gallery slightly if unpublished -->
         <div class="gallery-wrapper {% if not product.is_published %}opacity-70 pointer-events-none{% endif %}">
             <div class="gallery-main-view" id="mainView" onclick="openLightbox()">
                 {% if product.gallery_images.all %}
@@ -85,8 +114,7 @@
                         <span>{{ product.name }}</span>
                     </div>
                 {% endif %}
-                
-                <!-- NEW: Transparent Full-Image Overlay for main image -->
+
                 {% if not product.is_published %}
                 <div class="coming-soon-image-overlay">
                     <img src="{% static 'images/coming_soon_overlay.svg' %}" alt="Coming Soon" class="overlay-graphic">
@@ -96,7 +124,7 @@
             {% if product.gallery_images.all %}
             <div class="thumbnails-row">
                 {% for img in product.gallery_images.all %}
-                <img src="{{ img.image.url }}" class="thumbnail {% if forloop.first %}active{% endif %}" onclick="switchImage('{{ img.image.url }}', {{ forloop.counter0 }})">
+                <img src="{{ img.image.url }}" alt="{{ product.name }}" class="thumbnail {% if forloop.first %}active{% endif %}" onclick="switchImage('{{ img.image.url }}', {{ forloop.counter0 }})">
                 {% endfor %}
             </div>
             {% endif %}
@@ -117,11 +145,11 @@
                 <label class="size-label-title">{% if request.GET.lang == 'ar' %}اختر الحجم:{% else %}Select Size:{% endif %}</label>
                 <div class="size-options-row">
                     {% for s in product.sizes.all %}
-                    <button type="button" class="size-btn {% if forloop.first %}active{% endif %}" 
-                            data-size-id="{{ s.id }}" 
-                            data-size-label="{% if request.GET.lang == 'ar' and s.size_label_ar %}{{ s.size_label_ar }}{% else %}{{ s.size_label }}{% endif %}" 
-                            data-price="{{ s.price }}" 
-                            data-stock="{{ s.inventory_stock }}" 
+                    <button type="button" class="size-btn {% if forloop.first %}active{% endif %}"
+                            data-size-id="{{ s.id }}"
+                            data-size-label="{% if request.GET.lang == 'ar' and s.size_label_ar %}{{ s.size_label_ar }}{% else %}{{ s.size_label }}{% endif %}"
+                            data-price="{{ s.price }}"
+                            data-stock="{{ s.inventory_stock }}"
                             onclick="selectSize(this)">
                         {% if request.GET.lang == 'ar' and s.size_label_ar %}{{ s.size_label_ar }}{% else %}{{ s.size_label }}{% endif %}
                     </button>
@@ -131,14 +159,12 @@
             {% endif %}
 
             <div class="purchase-row">
-                <!-- Fades quantity box if unpublished -->
                 <div class="qty-box {% if not product.is_published %}opacity-50 pointer-events-none{% endif %}">
                     <button type="button" class="qty-btn" onclick="adjustQty(-1)">-</button>
                     <span id="detailQty" style="font-weight: 600;">1</span>
                     <button type="button" class="qty-btn" onclick="adjustQty(1)">+</button>
                 </div>
-                <!-- PREMIUM disabled button style -->
-                <button type="button" class="add-btn {% if not product.is_published %}btn-disabled-fancy{% endif %}" 
+                <button type="button" class="add-btn {% if not product.is_published %}btn-disabled-fancy{% endif %}"
                         {% if not product.is_published %}disabled{% else %}onclick="addSelectedProductToCart()"{% endif %}>
                     {% if not product.is_published %}
                         {% if request.GET.lang == 'ar' %}قريباً{% else %}Coming Soon{% endif %}
@@ -177,7 +203,7 @@
             </div>
 
             <div style="margin-top: 15px;">
-                <a href="{% url 'home' %}#contact-section" class="stock-note-link">{% if request.GET.lang == 'ar' %}هل ترغب بطلب كمية أكبر؟ تواصل معنا مباشرة &larr;{% else %}Want to order more? Contact us directly &rarr;{% endif %}</a>
+                <a href="{% url 'home' %}#contact-section" class="stock-note-link">{% if request.GET.lang == 'ar' %}هل ترغب بطلب كمية أكبر؟ تواصل معنا مباشرة ←{% else %}Want to order more? Contact us directly →{% endif %}</a>
             </div>
         </div>
     </div>
@@ -188,8 +214,7 @@
         <h2 class="related-header">{% if request.GET.lang == 'ar' %}قد يعجبك أيضاً{% else %}You May Also Like{% endif %}</h2>
         <div class="related-grid">
             {% for rel in related_products %}
-            <!-- Fades related card slightly if unpublished -->
-            <div class="related-card {% if not rel.is_published %}opacity-70 pointer-events-none{% endif %}" 
+            <div class="related-card {% if not rel.is_published %}opacity-70 pointer-events-none{% endif %}"
                  {% if rel.is_published %}onclick="location.href='{% url 'product_detail' rel.slug %}?lang={{ request.GET.lang|default:"en" }}'"{% endif %}>
                 <div class="related-img">
                     {% if rel.gallery_images.first %}
@@ -197,8 +222,7 @@
                     {% else %}
                     <div style="color:var(--wood); font-family:'Cormorant Garamond',serif;">{{ rel.name }}</div>
                     {% endif %}
-                    
-                    <!-- NEW: Transparent Full-Image Overlay for related image -->
+
                     {% if not rel.is_published %}
                     <div class="coming-soon-image-overlay">
                         <img src="{% static 'images/coming_soon_overlay.png' %}" alt="Coming Soon" class="overlay-graphic">
@@ -207,7 +231,7 @@
                 </div>
                 <div class="related-title">{% if request.GET.lang == 'ar' and rel.name_ar %}{{ rel.name_ar }}{% else %}{{ rel.name }}{% endif %}</div>
                 <div class="related-price">{% if request.GET.lang == 'ar' %}{{ rel.price }} درهم{% else %}AED {{ rel.price }}{% endif %}</div>
-                
+
                 <button type="button" class="related-btn {% if not rel.is_published %}btn-disabled-fancy{% endif %}" {% if not rel.is_published %}disabled{% endif %} style="margin-top:auto;">
                     {% if not rel.is_published %}
                         {% if request.GET.lang == 'ar' %}قريباً{% else %}Coming Soon{% endif %}
@@ -223,7 +247,7 @@
 
     <!-- Lightbox -->
     <div class="image-lightbox" id="imageLightbox" onclick="closeLightbox()">
-        <span class="lightbox-close">&times;</span>
+        <span class="lightbox-close">×</span>
         <img id="lightboxImgTarget" src="" alt="Zoomed">
     </div>
 {% endblock %}
@@ -292,8 +316,7 @@
         let qty = parseInt(document.getElementById('detailQty').textContent);
         let baseName = "{% if request.GET.lang == 'ar' and product.name_ar %}{{ product.name_ar|escapejs }}{% else %}{{ product.name|escapejs }}{% endif %}";
         let displayName = currentSelectedSizeLabel ? `${baseName} (${currentSelectedSizeLabel})` : baseName;
-        
-        // Directly reference the global cart array loaded from base.html
+
         let existing = cart.find(i => i.name === displayName);
 
         if (existing) {
@@ -305,8 +328,7 @@
         } else {
             cart.push({ name: displayName, price: currentSelectedPrice, quantity: qty });
         }
-        
-        // Call the save and update functions shared globally from base.html
+
         saveCart();
         updateCartUI();
         toggleCart();
